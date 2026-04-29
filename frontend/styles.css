@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f1115;
+  color: #e6e6e6;
+  margin: 0;
+  padding: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #161a22;
+  border-bottom: 1px solid #2a2f3a;
+}
+header h1 { margin: 0; font-size: 22px; }
+.ticker {
+  background: #2a7d4f;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-left: 8px;
+}
+main { padding: 24px; max-width: 980px; margin: 0 auto; }
+.card {
+  background: #161a22;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid .card { margin: 0; }
+label { display: block; margin: 10px 0; font-size: 14px; color: #b0b6c2; }
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  background: #0f1115;
+  border: 1px solid #2a2f3a;
+  color: #e6e6e6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button {
+  background: #2a7d4f;
+  color: #fff;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 8px;
+}
+button:hover { background: #36a064; }
+button.secondary { background: #3a4150; }
+button.secondary:hover { background: #4a5263; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #2a2f3a; }
+.row:last-child { border-bottom: 0; }
+.row span { color: #b0b6c2; }
+code { background: #0f1115; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+.muted { color: #8a92a3; font-size: 13px; }
+.hidden { display: none !important; }
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 10px;
+}
+.badge-ok { background: #2a7d4f; color: #fff; }
+.badge-warn { background: #8a5a1a; color: #fff; }
+.badge-err { background: #a13838; color: #fff; }
+#log {
+  font-family: monospace;
+  font-size: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #0f1115;
+  padding: 10px;
+  border-radius: 6px;
+}
+.log-entry { padding: 4px 0; border-bottom: 1px dashed #2a2f3a; }
+.log-err { color: #ff7b7b; }
+.log-ok { color: #6ee29f; }

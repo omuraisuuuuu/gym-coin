@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gym Coin (GC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Gym Coin <span class="ticker">GC</span></h1>
+    <div id="walletBar">
+      <span id="networkBadge" class="badge badge-warn">Not connected</span>
+      <button id="connectBtn">Connect MetaMask</button>
+      <button id="disconnectBtn" class="hidden">Disconnect</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="status" class="card hidden"></section>
+
+    <section id="registerSection" class="card hidden">
+      <h2>Register</h2>
+      <p class="muted">This wallet has no profile yet. Register to use the gym network.</p>
+      <label>Username <input id="regUsername" type="text" placeholder="alice" /></label>
+      <label>Email <input id="regEmail" type="email" placeholder="alice@gym.io" /></label>
+      <button id="registerBtn">Register</button>
+    </section>
+
+    <section id="profileSection" class="card hidden">
+      <h2>Profile</h2>
+      <div class="row"><span>Username:</span><b id="pUsername">-</b></div>
+      <div class="row"><span>Email:</span><b id="pEmail">-</b></div>
+      <div class="row"><span>Address:</span><code id="pAddress">-</code></div>
+      <div class="row"><span>GC Balance:</span><b id="pBalance">-</b></div>
+      <div class="row"><span>Sell Rate (ETH per 1 GC, you pay):</span><b id="pSellRate">-</b></div>
+      <div class="row"><span>Buy Rate (ETH per 1 GC, you receive):</span><b id="pBuyRate">-</b></div>
+      <button id="refreshBtn" class="secondary">Refresh</button>
+    </section>
+
+    <section id="actionsSection" class="grid hidden">
+      <div class="card">
+        <h3>Buy GC</h3>
+        <label>Amount (GC) <input id="buyAmount" type="number" min="1" step="1" /></label>
+        <p class="muted">Cost: <span id="buyCost">0</span> ETH</p>
+        <button id="buyBtn">Buy</button>
+      </div>
+
+      <div class="card">
+        <h3>Sell GC</h3>
+        <label>Amount (GC) <input id="sellAmount" type="number" min="1" step="1" /></label>
+        <p class="muted">Receive: <span id="sellReturn">0</span> ETH</p>
+        <button id="sellBtn">Sell</button>
+      </div>
+
+      <div class="card">
+        <h3>Transfer GC</h3>
+        <label>Recipient <input id="trTo" type="text" placeholder="0x..." /></label>
+        <label>Amount (GC) <input id="trAmount" type="number" min="1" step="1" /></label>
+        <button id="transferBtn">Transfer</button>
+      </div>
+    </section>
+
+    <section id="logSection" class="card">
+      <h3>Log</h3>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

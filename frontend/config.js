@@ -1,6 +1,6 @@
 // Fill in after running: npx hardhat run scripts/deploy.js --network sepolia
-window.USER_PROFILE_ADDRESS = "0x72616088bC6Dd91061b42c9B0978B6D1532025a3";
-window.GYM_COIN_ADDRESS     = "0x7BcE455F223eecA18165aa39505F252031b0f161";
+window.USER_PROFILE_ADDRESS = "0xebE01A1e3b8e62e08Ccd7b7455a6e97427f8004F";
+window.GYM_COIN_ADDRESS     = "0x39da7FB1055EF30F89377AbdAEA8523291299E21";
 
 window.USER_PROFILE_ABI = [
   "function register(string username, string email) external",

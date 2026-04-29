@@ -30,7 +30,7 @@ contract GymCoin is ERC20, Ownable, ReentrancyGuard {
         _mint(msg.sender, initialSupply * 10 ** decimals());
     }
 
-    /// @notice Buy GC from the owner using ETH.
+    /// @notice Buy GC from the owner using ETH. ETH stays on the contract to fund sell() payouts.
     function buy(uint256 gcAmount) external payable nonReentrant {
         require(gcAmount > 0, "Amount must be > 0");
         uint256 cost = sellRate * gcAmount;
@@ -41,12 +41,15 @@ contract GymCoin is ERC20, Ownable, ReentrancyGuard {
 
         _transfer(owner(), msg.sender, scaled);
 
-        // Forward received ETH to the owner so liquidity for sell() must be
-        // refilled explicitly via receive().
-        (bool ok, ) = payable(owner()).call{value: msg.value}("");
-        require(ok, "ETH forward to owner failed");
-
         emit Bought(msg.sender, gcAmount, msg.value);
+    }
+
+    /// @notice Owner withdraws accumulated ETH from the contract.
+    function withdraw() external onlyOwner {
+        uint256 bal = address(this).balance;
+        require(bal > 0, "Nothing to withdraw");
+        (bool ok, ) = payable(owner()).call{value: bal}("");
+        require(ok, "Withdraw failed");
     }
 
     /// @notice Sell GC back and receive ETH from the contract balance.

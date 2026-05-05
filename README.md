@@ -10,11 +10,15 @@ Blockchain-based gym credits running on **Sepolia testnet**. Users register, buy
 
 ## Project structure
 ```
-final/
+gym-coin/
 ├── contracts/
 │   ├── UserProfile.sol     # on-chain user registry
 │   └── GymCoin.sol         # ERC-20 with buy/sell/setRates
-├── scripts/deploy.js       # deploys both contracts to Sepolia
+├── scripts/
+│   ├── deploy.js           # deploys both contracts to Sepolia
+│   ├── fundContract.js     # funds contract for sell payouts
+│   ├── setRates.js         # updates buy/sell rates
+│   └── withdraw.js         # withdraws ETH from contract
 ├── test/gymCoin.test.js    # unit tests + edge cases
 ├── frontend/
 │   ├── index.html
@@ -26,16 +30,6 @@ final/
 ├── .env.example
 └── .gitignore
 ```
-
-## Architecture: why no database
-The spec requires a tamper-proof system. Storing profiles or balances in Supabase would mean an admin could edit them. Instead:
-- User profile (username, email, address) → `UserProfile` contract
-- GC balances → ERC-20 `GymCoin` contract
-- Transaction history → Ethereum logs (events)
-
-A backend would only add attack surface without adding security guarantees.
-
----
 
 ## Setup
 
@@ -62,72 +56,15 @@ npx hardhat compile
 ```bash
 npx hardhat test
 ```
-All buy/sell/transfer/setRates and edge-case tests should pass.
 
 ### 5. Deploy to Sepolia
 ```bash
 npx hardhat run scripts/deploy.js --network sepolia
 ```
-The script prints two addresses and a ready-to-paste snippet:
-```
-window.USER_PROFILE_ADDRESS = "0x...";
-window.GYM_COIN_ADDRESS     = "0x...";
-```
+The script prints two addresses. Replace the values in `frontend/config.js` with them.
 
-### 6. Wire up the frontend
-Open `frontend/config.js` and replace the two zero-addresses with the values above.
-
-### 7. Fund the contract for sells (optional but recommended)
-The `buy()` function forwards ETH to the owner. To allow `sell()` payouts, the owner must send some ETH to the GymCoin contract address (just a normal MetaMask send — `receive()` accepts it).
-
-### 8. Run the frontend
-Either open `frontend/index.html` directly in a browser, or:
+### 6. Run the frontend
 ```bash
 npx serve frontend
 ```
-
----
-
-## Manual edge-case test plan
-
-Connect with MetaMask on Sepolia, then verify:
-
-| Test | Expected |
-|---|---|
-| Register the same wallet twice | Second tx reverts: "User already registered" |
-| `getUser` for an unregistered address | Reverts: "User not registered" |
-| Buy with wrong ETH amount | Reverts: "Incorrect ETH amount" |
-| Buy more GC than the owner has | Reverts: "Owner has insufficient GC" |
-| Sell more GC than you own | Reverts: "Insufficient GC balance" |
-| Sell when contract has no ETH | Reverts: "Contract has insufficient ETH" |
-| Transfer more than balance | ERC-20 reverts |
-| `setRates` from non-owner wallet | `OwnableUnauthorizedAccount` |
-| `setRates` with `buyRate > sellRate` | Reverts: "sellRate must be >= buyRate" |
-| Connect on Ethereum Mainnet | UI prompts a switch to Sepolia |
-
----
-
-## Security notes
-- `ReentrancyGuard` on `buy` and `sell`.
-- CEI (checks-effects-interactions) order in `sell`: GC moved before ETH sent.
-- `Ownable` restricts `setRates` to the deployer.
-- Invariant `sellRate >= buyRate` prevents arbitrage draining the contract.
-- All `require` checks have explicit messages.
-- Frontend never holds keys — MetaMask signs every tx.
-
----
-
-## Push to Git
-
-`.gitignore` already excludes `node_modules`, `.env`, `artifacts`, and `cache`, so it is safe to add everything:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Gym Coin token system"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-If you set up SSH instead, use `git@github.com:<your-username>/<your-repo>.git` for the remote URL.
+Open the printed URL in a browser with MetaMask installed.

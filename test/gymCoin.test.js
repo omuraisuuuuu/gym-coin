@@ -65,9 +65,6 @@ describe("GymCoin + UserProfile", function () {
       const amount = 10n;
       await gymCoin.connect(alice).buy(amount, { value: SELL * amount });
 
-      // Owner refills contract liquidity for the payout.
-      await owner.sendTransaction({ to: await gymCoin.getAddress(), value: BUY * amount });
-
       const before = await ethers.provider.getBalance(alice.address);
       const tx = await gymCoin.connect(alice).sell(amount);
       const rcpt = await tx.wait();
@@ -85,8 +82,12 @@ describe("GymCoin + UserProfile", function () {
     it("reverts when contract has insufficient ETH", async () => {
       const amount = 5n;
       await gymCoin.connect(alice).buy(amount, { value: SELL * amount });
-      // ETH was forwarded to owner; contract has 0 → sell must revert.
-      await expect(gymCoin.connect(alice).sell(amount)).to.be.revertedWith("Contract has insufficient ETH");
+
+      // Owner withdraws all ETH, leaving contract empty.
+      await gymCoin.connect(owner).withdraw();
+
+      await expect(gymCoin.connect(alice).sell(amount))
+        .to.be.revertedWith("Contract has insufficient ETH");
     });
   });
 
@@ -99,7 +100,7 @@ describe("GymCoin + UserProfile", function () {
 
     it("reverts on overspend", async () => {
       await expect(
-        gymCoin.connect(alice).transfer(bob.address, 1n)
+        gymCoin.connect(alice).transfer(bob.address, 1n * 10n ** 18n)
       ).to.be.reverted;
     });
   });

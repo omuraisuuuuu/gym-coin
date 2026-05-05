@@ -111,8 +111,8 @@
   }
 
   function updateCostPreview() {
-    const buyN = BigInt($("buyAmount").value || "0");
-    const sellN = BigInt($("sellAmount").value || "0");
+    const buyN = BigInt(Math.floor(parseFloat($("buyAmount").value || "0")));
+    const sellN = BigInt(Math.floor(parseFloat($("sellAmount").value || "0")));
     $("buyCost").textContent = ethers.formatEther(sellRate * buyN);
     $("sellReturn").textContent = ethers.formatEther(buyRate * sellN);
   }
@@ -167,7 +167,7 @@
       const amount = BigInt($("trAmount").value || "0");
       if (!ethers.isAddress(to)) { alert("Invalid recipient"); return; }
       if (amount <= 0n) { alert("Enter amount"); return; }
-      const scaled = amount * (10n ** 18n);
+      const scaled = amount * 10n ** 18n;
       log(`Transferring ${amount} GC to ${to}...`);
       const tx = await gymCoin.transfer(to, scaled);
       await tx.wait();

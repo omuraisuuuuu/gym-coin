@@ -11,9 +11,6 @@ async function main() {
   const userProfileAddr = await userProfile.getAddress();
   console.log("UserProfile deployed at:", userProfileAddr);
 
-  // Defaults: 1,000,000 GC initial supply.
-  // sellRate = 0.001 ETH per 1 GC (user pays 0.001 ETH to buy 1 GC)
-  // buyRate  = 0.0009 ETH per 1 GC (user gets 0.0009 ETH selling 1 GC)
   const initialSupply = 1_000_000n;
   const sellRate = hre.ethers.parseEther("0.001");
   const buyRate = hre.ethers.parseEther("0.0009");

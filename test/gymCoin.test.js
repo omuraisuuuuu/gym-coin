@@ -83,7 +83,6 @@ describe("GymCoin + UserProfile", function () {
       const amount = 5n;
       await gymCoin.connect(alice).buy(amount, { value: SELL * amount });
 
-      // Owner withdraws all ETH, leaving contract empty.
       await gymCoin.connect(owner).withdraw();
 
       await expect(gymCoin.connect(alice).sell(amount))

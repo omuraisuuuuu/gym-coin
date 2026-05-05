@@ -1,4 +1,3 @@
-// Fill in after running: npx hardhat run scripts/deploy.js --network sepolia
 window.USER_PROFILE_ADDRESS = "0x6fCA6f7E522d43Fe1109f0361bCE573237C0198B";
 window.GYM_COIN_ADDRESS     = "0x2E5B9730F57e8A3d46975802746A0dddFD7d44A1";
 
@@ -28,6 +27,5 @@ window.GYM_COIN_ABI = [
   "event Transfer(address indexed from, address indexed to, uint256 value)"
 ];
 
-// Sepolia chainId
 window.SEPOLIA_CHAIN_ID_HEX = "0xaa36a7";
 window.SEPOLIA_CHAIN_ID_DEC = 11155111;

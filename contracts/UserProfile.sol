@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title UserProfile - on-chain registry of gym users
-/// @notice Stores username/email keyed by wallet address. One profile per wallet.
 contract UserProfile {
     struct User {
         string username;

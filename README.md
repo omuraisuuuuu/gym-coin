@@ -31,6 +31,12 @@ gym-coin/
 └── .gitignore
 ```
 
+## Prerequisites
+- **Node.js 18+** and npm
+- **MetaMask** browser extension with Sepolia testnet enabled
+- **Sepolia testnet ETH** — get it from a [Sepolia faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)
+- A funded **deployer wallet** (set its private key in `.env`)
+
 ## Setup
 
 ### 1. Install dependencies
